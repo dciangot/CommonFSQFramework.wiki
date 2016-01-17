@@ -1,10 +1,57 @@
 # Install
 
-Create a directory where you would like to install the framework.
+Go on your github web page and do Fork of the repository:https://github.com/dciangot/CommonFSQFramework
+(how to fork at: https://guides.github.com/activities/forking/index.html)
 
-`mkdir workDir
-cd workDir
-`
+Create a directory where you would like to install the framework and run the following.
 
+    mkdir workDir
+    cd workDir
+    touch install.sh
+
+Now with a text editor put the following lines into install.sh:
+
+    export SCRAM_ARCH=slc6_amd64_gcc491`
+    source /cvmfs/cms.cern.ch/crab3/crab.sh`
+
+    INSTALLDIR=$PWD`
+
+    SWVERSION="CMSSW_7_5_8"`
+
+    cmsrel $SWVERSION
+    cd $SWVERSION/src
+    cmsenv
+    git cms-init
+    git cms-addpkg CommonTools/RecoAlgos
+    git cms-addpkg QCDAnalysis/Configuration
+    git cms-addpkg QCDAnalysis/Skimming
+    git cms-addpkg QCDAnalysis/UEAnalysis
+    git cms-addpkg RecoJets/JetProducers
+    git clone git@github.com:$USER/CommonFSQFramework.git
+    cd CommonFSQFramework
+    git checkout CMSSW_75X
+    git remote add upstream git@github.com:dciangot/CommonFSQFramework.git
+    git fetch upstream
+    git merge upstream/CMSSW_75X
+
+    cd ..
+    cp /afs/cern.ch/work/d/dciangot/public/FSQFW_files/RecoTrackSelectorBase.h CommonTools/RecoAlgos/interface/ 
+    cp /afs/cern.ch/work/d/dciangot/public/FSQFW_files/TrackWithVertexSelector.h CommonTools/RecoAlgos/interface/
+    cp /afs/cern.ch/work/d/dciangot/public/FSQFW_files/TrackWithVertexSelector.cc CommonTools/RecoAlgos/src/
+    cp /afs/cern.ch/work/d/dciangot/public/FSQFW_files/TrackWithVertexRefSelector.cc CommonTools/RecoAlgos/plugins/
+    cp /afs/cern.ch/work/d/dciangot/public/FSQFW_files/TrackWithVertexSelector_cfi.py CommonTools/RecoAlgos/python/
+    cp /afs/cern.ch/work/d/dciangot/public/FSQFW_files/TrackWithVertexSelectorParams_cff.py CommonTools/RecoAlgos/python/
+    cp /afs/cern.ch/work/d/dciangot/public/FSQFW_files/TrackWithVertexRefSelector_cfi.py CommonTools/RecoAlgos/python/
+    cp /afs/cern.ch/work/d/dciangot/public/FSQFW_files/TrackFullCloneSelectorBase.h CommonTools/RecoAlgos/interface/
+
+In order to install type:
+
+`source install.sh`
+
+Please note that during the installation you will be asked for your github keypair password twice.
+
+If everything ended without errors you can start compiling:
+
+`scram b clean; scramb -j4`
 
 
