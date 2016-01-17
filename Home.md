@@ -54,4 +54,23 @@ If everything ended without errors you can start compiling:
 
 `scram b clean; scramb -j4`
 
+# Skimming
+
+You will find the skimming code template in:  CommonFSQFramework/Skim/config/
+Moreover the definition of the dictionary template for the crab input datasets can be found in  CommonFSQFramework/Skim/python/
+
+(Pro tip: You may want to change  the way in which the data are stored in the nTuple, in this case you can modify the corresponding view here CommonFSQFramework/Core/src)
+
+For a first installation check please go in CommonFSQFramework/Skim/config/UE_DY and type:
+
+    voms-proxy-init -voms cms
+    #insert your grid passwd
+    cmsRun treemaker_DATA_74X.py
+
+If everything works fine, then you are ready to go with the crab3 submission of the skim tasks.
+
+# CRAB3 submission
+
+
+
 
