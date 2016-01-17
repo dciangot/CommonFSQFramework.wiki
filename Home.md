@@ -67,7 +67,7 @@ For a first installation check please go in CommonFSQFramework/Skim/config/UE_DY
     #insert your grid passwd
     cmsRun treemaker_DATA_74X.py
 
-If everything works fine, then you are ready to go with the crab3 submission of the skim tasks.
+If everything works fine, and in the output file is present everything you will need for your analysis, then you are ready to go with the crab3 submission of the skim tasks.
 
 # CRAB3 submission
 
