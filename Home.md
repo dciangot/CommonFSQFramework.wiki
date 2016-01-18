@@ -53,7 +53,7 @@ Please note that during the installation you will be asked for your github keypa
 
 If everything ended without errors you can start compiling:
 
-`scram b clean; scramb -j4`
+`scram b clean; scram b -j4`
 
 # Skimming
 
