@@ -11,12 +11,12 @@ Create a directory where you would like to install the framework and run the fol
 
 Now with a text editor put the following lines into install.sh:
 
-    export SCRAM_ARCH=slc6_amd64_gcc491`
-    source /cvmfs/cms.cern.ch/crab3/crab.sh`
+    export SCRAM_ARCH=slc6_amd64_gcc491
+    source /cvmfs/cms.cern.ch/crab3/crab.sh
 
-    INSTALLDIR=$PWD`
+    INSTALLDIR=$PWD
 
-    SWVERSION="CMSSW_7_5_8"`
+    SWVERSION="CMSSW_7_5_8"
 
     cmsrel $SWVERSION
     cd $SWVERSION/src
