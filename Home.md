@@ -44,6 +44,7 @@ Now with a text editor put the following lines into install.sh:
     cp /afs/cern.ch/work/d/dciangot/public/FSQFW_files/TrackWithVertexRefSelector_cfi.py CommonTools/RecoAlgos/python/
     cp /afs/cern.ch/work/d/dciangot/public/FSQFW_files/TrackFullCloneSelectorBase.h CommonTools/RecoAlgos/interface/
 
+Before installing please check that the SCRAM_ARCH and SWVERSION in the script are what you need (e.g. for latest results you may need SCRAM_ARCH=slc6_amd64_gcc491 and SWVERSION="CMSSW_7_6_3").
 In order to install type:
 
 `source install.sh`
