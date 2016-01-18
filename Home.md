@@ -11,7 +11,7 @@ Create a directory where you would like to install the framework and run the fol
 
 Now with a text editor put the following lines into install.sh:
 
-    export SCRAM_ARCH=slc6_amd64_gcc493
+    export SCRAM_ARCH=slc6_amd64_gcc491
     source /cvmfs/cms.cern.ch/crab3/crab.sh
 
     INSTALLDIR=$PWD
