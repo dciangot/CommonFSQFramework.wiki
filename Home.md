@@ -16,7 +16,7 @@ Now with a text editor put the following lines into install.sh:
 
     INSTALLDIR=$PWD
 
-    SWVERSION="CMSSW_7_6_3"
+    SWVERSION="CMSSW_7_5_8"
 
     cmsrel $SWVERSION
     cd $SWVERSION/src
