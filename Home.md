@@ -71,6 +71,51 @@ For a first installation check please go in CommonFSQFramework/Skim/config/UE_DY
 If everything works fine, and in the output file is present everything you will need for your analysis, then you are ready to go with the crab3 submission of the skim tasks.
 
 # CRAB3 submission
+## Submitting skim in RunII data
+
+
+Put the list of dataset you want to skim with crab in this text file (is you didn't see that just copy it from  https://github.com/dciangot/CommonFSQFramework/blob/CMSSW_75X/Skim/python/ds_RunII_UE_DY_data.txt):
+
+    Skim/python/ds_RunII_UE_DY_data.txt
+
+then check that you have this file: 
+    Skim/python/Template_RunII_UE_DY_data.py
+
+(or just copy in place this one: https://github.com/dciangot/CommonFSQFramework/blob/CMSSW_75X/Skim/python/Template_RunII_UE_DY_data.py).
+
+Now do:
+    cd  Skim/python
+    importDS.py Template_RunII_UE_DY_data.py -d givemeaname
+
+and check that everything is ok for each field of the dictionary created here:
+    Skim/python/Samples_RunII_givemeaname.py
+    
+(*IMPORTANT*: you may need to add some information like json for each file) 
+
+Once everything is ok, source the env doing:
+
+    cd -
+    export SmallXAnaVersion="CommonFSQFramework.Skim.Samples_RunII_givemeaname"
+    touch my.py
+    echo "PATbasePATH=\"\"" > my.py
+    echo "TTreeBasePATH=\"\"" >> my.py
+    export SmallXAnaDefFile=$PWD/MyAna.py
+
+Then return to Skim/config/UE_DY and check the crab configuration:
+
+    cd Skim/config/UE_DY/
+    cat crabcfg.py
+
+change the storage inside if needed.
+
+The submit the jobs and relax:
+
+    runCrab3Jobs.py
+
+a list of notification will appear, hopefully ending with success (one for each dataset you put into Skim/python/ds_RunII_UE_DY_data.txt)
+
+
+
 
 
 
