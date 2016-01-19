@@ -87,7 +87,8 @@ Now do:
     cd  Skim/python
     importDS.py Template_RunII_UE_DY_data.py -d givemeaname
 
-and check that everything is ok for each field of the dictionary created here:
+and check that everything is ok for each field of the dictionary created here (*IMPORTANT*: please change by hand isData field in False. Sorry for that it will be fixed soon):
+
     Skim/python/Samples_RunII_givemeaname.py
     
 (*IMPORTANT*: you may need to add some information like json for each file) 
