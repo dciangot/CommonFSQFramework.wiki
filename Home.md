@@ -84,20 +84,21 @@ then check that you have this file:
 (or just copy in place this one: https://github.com/dciangot/CommonFSQFramework/blob/CMSSW_75X/Skim/python/Template_RunII_UE_DY_data.py).
 
 Now do:
+
     cd  Skim/python
     source /cvmfs/cms.cern.ch/crab3/crab.sh
     importDS.py Template_RunII_UE_DY_data.py -d TodayDate
 
 and check that everything is ok for each field of the dictionary created here (*IMPORTANT*: please change by hand isData field in False. Sorry for that it will be fixed soon):
 
-    Skim/python/Samples_RunII_givemeaname.py
+    Skim/python/Samples_RunII_TodayDate.py
     
 (*IMPORTANT*: you may need to add some information like json for each file) 
 
 Once everything is ok, source the env doing:
 
     cd -
-    export SmallXAnaVersion="CommonFSQFramework.Skim.Samples_RunII_givemeaname"
+    export SmallXAnaVersion="CommonFSQFramework.Skim.Samples_RunII_TodayDate"
     touch my.py
     echo "PATbasePATH=\"\"" > my.py
     echo "TTreeBasePATH=\"\"" >> my.py
