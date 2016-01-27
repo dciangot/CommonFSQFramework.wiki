@@ -85,7 +85,8 @@ then check that you have this file:
 
 Now do:
     cd  Skim/python
-    importDS.py Template_RunII_UE_DY_data.py -d givemeaname
+    source /cvmfs/cms.cern.ch/crab3/crab.sh
+    importDS.py Template_RunII_UE_DY_data.py -d TodayDate
 
 and check that everything is ok for each field of the dictionary created here (*IMPORTANT*: please change by hand isData field in False. Sorry for that it will be fixed soon):
 
